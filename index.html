@@ -1,0 +1,4353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VYNTRO AI — Smart Business. Smarter Opportunities. An AI-powered business intelligence and workforce optimisation platform for small businesses, with supporting student talent matching." />
+  <title>VYNTRO AI — Smart Business. Smarter Opportunities.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='10' fill='%23071024'/%3E%3Cpath d='M9 10L18 27L27 10' stroke='url(%23g)' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='9' y1='10' x2='27' y2='27' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E" />
+  <style>
+    /* ==========================================================================
+       VYNTRO AI — Enterprise SaaS Design System
+       Deep Navy • Electric Blue • Crisp White • Subtle Violet Gradients
+       ========================================================================== */
+    :root {
+      --navy-950: #030712;
+      --navy-900: #070e22;
+      --navy-850: #0b1533;
+      --navy-800: #111f47;
+      --surface-glass: rgba(11, 21, 49, 0.72);
+      --surface-glass-strong: rgba(8, 16, 38, 0.92);
+      --surface-card: rgba(15, 28, 64, 0.56);
+      --surface-elevated: rgba(20, 36, 80, 0.62);
+      --surface-input: rgba(5, 10, 26, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-highlight: rgba(255, 255, 255, 0.08);
+      --border-blue: rgba(59, 130, 246, 0.38);
+      --border-violet: rgba(139, 92, 246, 0.4);
+
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --blue-electric: #3b82f6;
+      --blue-bright: #38bdf8;
+      --violet-accent: #7c3aed;
+      --violet-soft: #a78bfa;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+
+      --grad-brand: linear-gradient(135deg, #2563eb 0%, #3b82f6 48%, #7c3aed 100%);
+      --grad-electric: linear-gradient(135deg, #60a5fa 0%, #38bdf8 45%, #a78bfa 100%);
+      --grad-surface: linear-gradient(160deg, rgba(19, 34, 76, 0.76) 0%, rgba(7, 14, 34, 0.88) 100%);
+
+      --shadow-soft: 0 24px 60px -20px rgba(2, 6, 23, 0.85);
+      --shadow-blue: 0 10px 32px rgba(37, 99, 235, 0.38);
+      --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.15), 0 24px 64px -16px rgba(37, 99, 235, 0.25);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --nav-height: 74px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--navy-950);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--navy-950);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -5%, rgba(37, 99, 235, 0.18), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(124, 58, 237, 0.16), transparent 55%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--nav-height) + 10px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-band {
+      background: linear-gradient(180deg, rgba(7, 14, 34, 0.85) 0%, rgba(9, 18, 44, 0.96) 50%, rgba(7, 14, 34, 0.88) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 740px;
+      margin-bottom: 48px;
+    }
+
+    .section-header.centered {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      box-shadow: 0 0 10px var(--blue-bright);
+    }
+
+    .eyebrow-secondary {
+      color: var(--violet-soft);
+      background: rgba(124, 58, 237, 0.14);
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .eyebrow-secondary .eyebrow-dot {
+      background: var(--violet-soft);
+      box-shadow: 0 0 10px var(--violet-soft);
+    }
+
+    .section-title {
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.028em;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .gradient-text {
+      background: var(--grad-electric);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: inset 0 1px 0 var(--border-highlight), var(--shadow-soft);
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      white-space: nowrap;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .js-ready .reveal:not(.in-view) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .js-ready .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--grad-brand);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--shadow-blue);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 16px 38px rgba(59, 130, 246, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(16, 29, 66, 0.78);
+      border-color: var(--border-blue);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(37, 99, 235, 0.24);
+      border-color: var(--blue-bright);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(7, 14, 34, 0.45);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-blue);
+      color: #ffffff;
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       Navbar & Scroll Progress
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--nav-height);
+      background: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: var(--grad-electric);
+      transition: width 0.1s linear;
+      pointer-events: none;
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--grad-brand);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--shadow-blue);
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--blue-bright);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-link {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(59, 130, 246, 0.16);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-blue);
+      color: #ffffff;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: rgba(6, 12, 30, 0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-blue);
+      padding: 16px 24px 24px;
+      z-index: 890;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-drawer .nav-link {
+      display: block;
+      padding: 11px 14px;
+    }
+
+    /* ==========================================================================
+       SECTION 1 — HERO
+       ========================================================================== */
+    .hero {
+      padding: 78px 0 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 35%, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 35%, black 25%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .hero-orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: -80px;
+      background: rgba(37, 99, 235, 0.32);
+    }
+
+    .hero-orb-2 {
+      width: 360px;
+      height: 360px;
+      top: 40px;
+      right: -60px;
+      background: rgba(124, 58, 237, 0.28);
+    }
+
+    .hero-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.032em;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 1.09rem;
+      color: var(--text-secondary);
+      max-width: 575px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .hero-stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Intelligence Preview Cockpit */
+    .hero-preview {
+      padding: 22px;
+      position: relative;
+      border: 1px solid var(--border-blue);
+      background: var(--grad-surface);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; }
+    .window-dots span:nth-child(2) { background: #f59e0b; }
+    .window-dots span:nth-child(3) { background: #10b981; }
+
+    .hero-preview-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: rgba(4, 9, 22, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 4px;
+    }
+
+    .hero-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hero-tab:hover {
+      color: #ffffff;
+    }
+
+    .hero-tab.active {
+      background: var(--grad-brand);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .preview-kpi-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mini-kpi {
+      background: rgba(6, 12, 30, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+    }
+
+    .mini-kpi-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mini-kpi-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-kpi-trend {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-top: 2px;
+    }
+
+    .preview-chart-box {
+      background: rgba(6, 12, 30, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .preview-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    .preview-sparkline {
+      width: 100%;
+      height: 88px;
+      display: block;
+    }
+
+    .preview-signals {
+      display: grid;
+      gap: 10px;
+    }
+
+    .signal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 12, 30, 0.74);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.83rem;
+    }
+
+    .signal-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .signal-tag.blue {
+      color: var(--blue-bright);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .signal-tag.violet {
+      color: var(--violet-soft);
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+    }
+
+    /* ==========================================================================
+       SECTION 2 — THE PROBLEM
+       ========================================================================== */
+    .cards-4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .problem-card {
+      background: var(--grad-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: inset 0 1px 0 var(--border-highlight);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .problem-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-blue);
+      box-shadow: inset 0 1px 0 var(--border-highlight), var(--shadow-soft);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(124, 58, 237, 0.22));
+      border: 1px solid rgba(59, 130, 246, 0.34);
+      color: var(--blue-bright);
+    }
+
+    .problem-card h3 {
+      font-size: 1.07rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .problem-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .problem-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    /* ==========================================================================
+       SECTION 3 — OUR AI SOLUTIONS
+       ========================================================================== */
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .solution-card {
+      background: var(--grad-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 30px 28px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: inset 0 1px 0 var(--border-highlight);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .solution-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-blue);
+      box-shadow: inset 0 1px 0 var(--border-highlight), var(--shadow-soft);
+    }
+
+    .solution-card.supporting {
+      border-color: rgba(139, 92, 246, 0.3);
+      background: linear-gradient(160deg, rgba(24, 22, 66, 0.72) 0%, rgba(8, 14, 34, 0.9) 100%);
+    }
+
+    .solution-card.supporting:hover {
+      border-color: var(--violet-soft);
+    }
+
+    .solution-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .solution-letter {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--blue-bright);
+      border: 1px solid rgba(59, 130, 246, 0.34);
+    }
+
+    .solution-card.supporting .solution-letter {
+      background: rgba(124, 58, 237, 0.18);
+      color: var(--violet-soft);
+      border-color: rgba(139, 92, 246, 0.38);
+    }
+
+    .solution-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .solution-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .solution-bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .solution-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .solution-bullets li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      flex-shrink: 0;
+    }
+
+    .solution-card.supporting .solution-bullets li::before {
+      background: var(--violet-soft);
+    }
+
+    .solution-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.82rem;
+    }
+
+    .solution-link {
+      color: var(--blue-bright);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .solution-card.supporting .solution-link {
+      color: var(--violet-soft);
+    }
+
+    .solution-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       SECTION 4 — INTERACTIVE BUSINESS DASHBOARD
+       ========================================================================== */
+    .demo-notice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+
+    .demo-notice-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+    }
+
+    .demo-notice-left strong {
+      color: #fcd34d;
+    }
+
+    .dashboard-panel {
+      padding: 28px;
+      border: 1px solid var(--border-blue);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .dash-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dash-control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-tab:hover {
+      color: #ffffff;
+    }
+
+    .seg-tab.active {
+      background: var(--grad-brand);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .dash-kpi {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: inset 0 1px 0 var(--border-highlight);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dash-kpi:hover {
+      border-color: var(--border-blue);
+      transform: translateY(-2px);
+    }
+
+    .dash-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dash-kpi-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .dash-kpi-val {
+      font-size: 1.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .dash-kpi-sub {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .delta-good {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .delta-warn {
+      color: #fcd34d;
+      font-weight: 700;
+    }
+
+    .dash-main-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .dash-subcard {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      box-shadow: inset 0 1px 0 var(--border-highlight);
+    }
+
+    .dash-subcard-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dash-subcard-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .dash-subcard-sub {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      height: 265px;
+    }
+
+    .canvas-container canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(4, 9, 24, 0.96);
+      border: 1px solid var(--border-blue);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 30;
+      white-space: nowrap;
+    }
+
+    .dash-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .inventory-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .inventory-table th {
+      text-align: left;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .inventory-table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .inventory-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    .status-pill.low {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fb7185;
+    }
+
+    .status-pill.excess {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .workforce-sim {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slider-box {
+      background: rgba(6, 12, 30, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--blue-electric);
+      cursor: pointer;
+    }
+
+    .wf-insight-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .wf-insight {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 12, 30, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .wf-insight strong {
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       SECTION 5 — HOW IT WORKS
+       ========================================================================== */
+    .steps-wrapper {
+      position: relative;
+    }
+
+    .steps-connector {
+      position: absolute;
+      top: 46px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(59, 130, 246, 0.6), rgba(139, 92, 246, 0.45));
+      pointer-events: none;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--grad-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: inset 0 1px 0 var(--border-highlight);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-blue);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--grad-brand);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-blue);
+    }
+
+    .step-phase {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SECTION 6 — STUDENT OPPORTUNITIES (Supporting Talent Feature)
+       ========================================================================== */
+    .supporting-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid var(--border-violet);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .supporting-note strong {
+      color: var(--violet-soft);
+    }
+
+    .opp-toolbar {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .opp-search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-control {
+      width: 100%;
+      background: var(--surface-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-wrap .input-control {
+      padding-left: 42px;
+      padding-right: 36px;
+    }
+
+    .input-control:focus {
+      border-color: var(--blue-electric);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .clear-btn.visible {
+      display: block;
+    }
+
+    .opp-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 12, 30, 0.78);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-blue);
+      color: #ffffff;
+    }
+
+    .filter-pill.active {
+      background: var(--grad-brand);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .opp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .opp-card {
+      background: var(--grad-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: inset 0 1px 0 var(--border-highlight);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .opp-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-violet);
+      box-shadow: inset 0 1px 0 var(--border-highlight), var(--shadow-soft);
+    }
+
+    .opp-card.bridge-card {
+      border: 1px dashed var(--border-blue);
+      background: linear-gradient(160deg, rgba(16, 32, 74, 0.65) 0%, rgba(16, 18, 48, 0.82) 100%);
+    }
+
+    .opp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .opp-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      color: var(--violet-soft);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+    }
+
+    .opp-cat.blue {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue-bright);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .save-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(6, 12, 30, 0.78);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .save-btn.saved {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .opp-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .opp-meta-line {
+      font-size: 0.83rem;
+      color: var(--blue-bright);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .opp-desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .opp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .opp-tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(6, 12, 30, 0.82);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .opp-foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .opp-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .opp-actions .btn {
+      flex: 1;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--surface-card);
+      border: 1px dashed var(--border-blue);
+      border-radius: var(--radius-lg);
+    }
+
+    /* ==========================================================================
+       SECTION 7 — ABOUT VYNTRO AI
+       ========================================================================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .about-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .about-card p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    .vision-pillars {
+      display: grid;
+      gap: 14px;
+    }
+
+    .vision-item {
+      background: var(--grad-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: inset 0 1px 0 var(--border-highlight);
+    }
+
+    .vision-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .vision-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SECTION 8 — CONTACT
+       ========================================================================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 28px;
+    }
+
+    .contact-highlights {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .contact-highlight {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 12, 30, 0.74);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contact-highlight strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-highlight span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    textarea.input-control {
+      min-height: 122px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fb7185;
+    }
+
+    /* ==========================================================================
+       SECTION 9 — FOOTER
+       ========================================================================== */
+    .footer {
+      background: #02050e;
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-col h4 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-col a:hover {
+      color: var(--blue-bright);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Modal & Toast Notifications
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      background: var(--navy-900);
+      border: 1px solid var(--border-blue);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: var(--navy-850);
+      border: 1px solid var(--border-blue);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-soft);
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       Botpress Chatbot Integration Placeholder
+       ========================================================================== */
+    .bp-launcher {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: var(--grad-brand);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(37, 99, 235, 0.48);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bp-launcher:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(37, 99, 235, 0.58);
+    }
+
+    .bp-window {
+      position: fixed;
+      bottom: 86px;
+      right: 24px;
+      width: 380px;
+      max-width: calc(100vw - 32px);
+      height: 510px;
+      max-height: calc(100vh - 116px);
+      background: var(--navy-900);
+      border: 1px solid var(--border-blue);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      z-index: 1050;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .bp-window.open {
+      display: flex;
+    }
+
+    .bp-head {
+      padding: 14px 16px;
+      background: var(--grad-brand);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bp-note {
+      padding: 8px 14px;
+      font-size: 0.74rem;
+      background: rgba(245, 158, 11, 0.12);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+    }
+
+    .bp-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bp-msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .bp-msg.bot {
+      align-self: flex-start;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bp-msg.user {
+      align-self: flex-end;
+      background: var(--blue-electric);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bp-chips {
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .bp-chip {
+      font-size: 0.73rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .bp-chip:hover {
+      border-color: var(--blue-bright);
+      color: #ffffff;
+    }
+
+    .bp-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--navy-950);
+    }
+
+    .bp-form input {
+      flex: 1;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .bp-form input:focus {
+      border-color: var(--blue-electric);
+    }
+
+    /* ==========================================================================
+       Responsive Media Queries & Reduced Motion
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .hero-layout,
+      .dash-main-grid,
+      .dash-bottom-grid,
+      .about-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-4-grid,
+      .steps-grid,
+      .dash-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps-connector {
+        display: none;
+      }
+
+      .opp-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .nav-links,
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding: 68px 0;
+      }
+
+      .hero {
+        padding: 52px 0 60px;
+      }
+
+      .solutions-grid,
+      .cards-4-grid,
+      .steps-grid,
+      .opp-grid,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .opp-search-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .dashboard-panel {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dash-kpi-grid,
+      .preview-kpi-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .bp-launcher-text {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       Navigation Bar
+       ====================================================================== -->
+  <header class="navbar">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="VYNTRO AI Home">
+        <span class="brand-mark">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 6.5L12 19L19 6.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">VYNTRO AI</span>
+          <span class="brand-tagline">Smart Business. Smarter Opportunities.</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="desktop-nav">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#problems" class="nav-link">Challenges</a></li>
+          <li><a href="#solutions" class="nav-link">Solutions</a></li>
+          <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#opportunities" class="nav-link">Opportunities</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm nav-cta-desktop" id="nav-demo-btn">
+          Explore Demo
+        </button>
+        <button type="button" class="icon-btn mobile-toggle" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <ul>
+      <li><a href="#home" class="nav-link mobile-link">Home</a></li>
+      <li><a href="#problems" class="nav-link mobile-link">Challenges</a></li>
+      <li><a href="#solutions" class="nav-link mobile-link">Our AI Solutions</a></li>
+      <li><a href="#dashboard" class="nav-link mobile-link">Business Dashboard</a></li>
+      <li><a href="#how-it-works" class="nav-link mobile-link">How It Works</a></li>
+      <li><a href="#opportunities" class="nav-link mobile-link">Student Opportunities</a></li>
+      <li><a href="#about" class="nav-link mobile-link">About VYNTRO AI</a></li>
+      <li><a href="#contact" class="nav-link mobile-link">Contact</a></li>
+    </ul>
+    <a href="#dashboard" class="btn btn-primary mobile-link" style="width: 100%;">Explore Live Demo Dashboard</a>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         SECTION 1 — HERO
+         ==================================================================== -->
+    <section id="home" class="hero">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>VYNTRO AI</span>
+            <span>•</span>
+            <span>Smart Business. Smarter Opportunities.</span>
+          </div>
+          <h1 class="hero-title">
+            Run Your Business Smarter. <span class="gradient-text">Grow With Intelligence.</span>
+          </h1>
+          <p class="hero-desc">
+            An intelligent platform helping small businesses predict demand, optimise inventory and plan workforce requirements — while connecting them with flexible student talent.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#solutions" class="btn btn-primary">Explore Business Solutions</a>
+            <a href="#how-it-works" class="btn btn-secondary">Discover How It Works</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value" data-count-to="94.2" data-decimals="1" data-suffix="%">94.2%</div>
+              <div class="hero-stat-label">Demand forecast accuracy (Demo benchmark)</div>
+            </div>
+            <div>
+              <div class="hero-stat-value" data-count-to="31" data-decimals="0" data-suffix="%">31%</div>
+              <div class="hero-stat-label">Overstock waste reduction (Demo target)</div>
+            </div>
+            <div>
+              <div class="hero-stat-value" data-count-to="4" data-decimals="0" data-suffix=" Steps">4 Steps</div>
+              <div class="hero-stat-label">From operational input to AI action</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Business Analytics Dashboard Preview -->
+        <aside class="glass-card hero-preview" aria-label="Business Analytics Dashboard Preview">
+          <div class="preview-top">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">VYNTRO Intelligence Console</span>
+            </div>
+            <span class="demo-badge">DEMO DATA</span>
+          </div>
+
+          <div class="hero-preview-tabs" role="tablist" aria-label="Hero dashboard preview focus">
+            <button type="button" class="hero-tab active" data-hero-view="demand" role="tab" aria-selected="true">Demand Trends</button>
+            <button type="button" class="hero-tab" data-hero-view="inventory" role="tab" aria-selected="false">Inventory Insights</button>
+            <button type="button" class="hero-tab" data-hero-view="workforce" role="tab" aria-selected="false">Workforce Plan</button>
+          </div>
+
+          <div class="preview-kpi-pair">
+            <div class="mini-kpi">
+              <div class="mini-kpi-label" id="hero-kpi1-label">Customer Demand Trend</div>
+              <div class="mini-kpi-val" id="hero-kpi1-val">+22.6%</div>
+              <div class="mini-kpi-trend" id="hero-kpi1-sub">Projected 14-day peak (Demo)</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label" id="hero-kpi2-label">Business Performance Index</div>
+              <div class="mini-kpi-val" id="hero-kpi2-val">92 / 100</div>
+              <div class="mini-kpi-trend" id="hero-kpi2-sub">Inventory &amp; margin health (Demo)</div>
+            </div>
+          </div>
+
+          <div class="preview-chart-box">
+            <div class="preview-chart-head">
+              <span id="hero-chart-title">7-Day Demand &amp; Sales Velocity (Demo)</span>
+              <span style="color: var(--blue-bright);" id="hero-chart-status">AI Forecast Active</span>
+            </div>
+            <svg class="preview-sparkline" id="hero-sparkline" viewBox="0 0 380 88" fill="none" aria-label="Sample business trend sparkline">
+              <defs>
+                <linearGradient id="heroArea" x1="0" y1="0" x2="0" y2="88" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" stop-opacity="0.36" />
+                  <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <line x1="8" y1="24" x2="372" y2="24" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+              <line x1="8" y1="54" x2="372" y2="54" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+              <path id="hero-area-path" d="M8 66 L68 58 L128 48 L188 53 L248 34 L308 26 L372 12 L372 84 L8 84 Z" fill="url(#heroArea)" />
+              <path id="hero-main-path" d="M8 66 L68 58 L128 48 L188 53 L248 34 L308 26 L372 12" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="hero-forecast-path" d="M8 64 L68 55 L128 45 L188 42 L248 30 L308 21 L372 9" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <circle id="hero-dot-mid" cx="248" cy="34" r="4" fill="#38bdf8" />
+              <circle id="hero-dot-end" cx="372" cy="12" r="4.5" fill="#38bdf8" />
+            </svg>
+          </div>
+
+          <div class="preview-signals">
+            <div class="signal-row">
+              <div>
+                <div style="font-weight: 700;" id="hero-sig1-title">Workforce Requirement Estimate</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);" id="hero-sig1-sub">Weekend peak shift coverage</div>
+              </div>
+              <span class="signal-tag blue" id="hero-sig1-tag">+3 Flex Staff Needed</span>
+            </div>
+            <div class="signal-row">
+              <div>
+                <div style="font-weight: 700;" id="hero-sig2-title">Supporting Student Talent Pool</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);" id="hero-sig2-sub">Pre-matched part-time support roles</div>
+              </div>
+              <span class="signal-tag violet" id="hero-sig2-tag">5 Sample Roles Ready</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2 — THE PROBLEM
+         ==================================================================== -->
+    <section id="problems" class="section section-band">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The Operational Challenge</span>
+          <h2 class="section-title">Small Businesses Deserve Smarter Tools.</h2>
+          <p class="section-subtitle">
+            Large enterprises rely on dedicated analytics teams to forecast demand and plan shifts. Small businesses are too often forced to manage critical daily decisions with manual guesswork.
+          </p>
+        </div>
+
+        <div class="cards-4-grid">
+          <article class="problem-card reveal">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+              </div>
+              <h3>Unpredictable Customer Demand</h3>
+              <p>Seasonal swings, local events, and shifting buying habits make revenue planning difficult without forward-looking demand signals.</p>
+            </div>
+            <span class="problem-tag">Challenge 01 • Demand Volatility</span>
+          </article>
+
+          <article class="problem-card reveal">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                  <path d="m3.3 7 8.7 5 8.7-5"></path>
+                  <path d="M12 22V12"></path>
+                </svg>
+              </div>
+              <h3>Overstocking &amp; Inventory Shortages</h3>
+              <p>Holding too much stock ties up vital cash and increases spoilage, while running out of top items costs immediate sales.</p>
+            </div>
+            <span class="problem-tag">Challenge 02 • Stock Imbalance</span>
+          </article>
+
+          <article class="problem-card reveal">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <h3>Inefficient Resource Management</h3>
+              <p>Without unified operational visibility, budgets, supplier orders, and daily team hours fall out of sync with real customer traffic.</p>
+            </div>
+            <span class="problem-tag">Challenge 03 • Resource Waste</span>
+          </article>
+
+          <article class="problem-card reveal">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3>Difficulty Finding the Right Workforce</h3>
+              <p>Hiring full-time staff for short-term spikes is expensive, while sourcing dependable flexible part-time help takes too long.</p>
+            </div>
+            <span class="problem-tag">Challenge 04 • Staffing Gaps</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3 — OUR AI SOLUTIONS
+         ==================================================================== -->
+    <section id="solutions" class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Our AI Solutions</span>
+          <h2 class="section-title">One Platform. Smarter Business Decisions.</h2>
+          <p class="section-subtitle">
+            Core AI business intelligence powers your forecasting, stock control, and shift planning—seamlessly supported by student talent matching whenever your business needs flexible capacity.
+          </p>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="solution-card reveal">
+            <div>
+              <div class="solution-head">
+                <div class="card-icon" style="margin-bottom: 0;" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v18h18"></path>
+                    <path d="M7 14l4-4 4 3 5-6"></path>
+                  </svg>
+                </div>
+                <span class="solution-letter">A • Primary Business AI</span>
+              </div>
+              <h3>AI Demand Forecasting</h3>
+              <p>Analyse historical sales patterns and estimate upcoming customer demand across weeks, seasons, and promotional cycles.</p>
+              <ul class="solution-bullets">
+                <li>Compare historical sales velocity against projected demand curves</li>
+                <li>Spot upcoming high-traffic peaks before they strain operations</li>
+                <li>Reduce guesswork across daily revenue and purchasing plans</li>
+              </ul>
+            </div>
+            <div class="solution-foot">
+              <span style="color: var(--text-muted);">Core Intelligence Module</span>
+              <a href="#dashboard" class="solution-link">Preview in Dashboard →</a>
+            </div>
+          </article>
+
+          <article class="solution-card reveal">
+            <div>
+              <div class="solution-head">
+                <div class="card-icon" style="margin-bottom: 0;" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M7 8h10M7 12h6M7 16h8"></path>
+                  </svg>
+                </div>
+                <span class="solution-letter">B • Primary Business AI</span>
+              </div>
+              <h3>Smart Inventory Management</h3>
+              <p>Recommend stock requirements and help reduce wastage and shortages with clear, prioritized replenishment guidance.</p>
+              <ul class="solution-bullets">
+                <li>Flag low-stock risks and overstocked categories early</li>
+                <li>Align reorder quantities directly with predicted demand</li>
+                <li>Protect working capital while keeping bestsellers available</li>
+              </ul>
+            </div>
+            <div class="solution-foot">
+              <span style="color: var(--text-muted);">Core Intelligence Module</span>
+              <a href="#dashboard" class="solution-link">Inspect Stock Insights →</a>
+            </div>
+          </article>
+
+          <article class="solution-card reveal">
+            <div>
+              <div class="solution-head">
+                <div class="card-icon" style="margin-bottom: 0;" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                    <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+                  </svg>
+                </div>
+                <span class="solution-letter">C • Primary Business AI</span>
+              </div>
+              <h3>Intelligent Workforce Planning</h3>
+              <p>Estimate how many employees a business may need during different periods so shifts match real customer volume.</p>
+              <ul class="solution-bullets">
+                <li>Model staffing requirements for weekday vs. peak weekend windows</li>
+                <li>Avoid overstaffing quiet hours and understaffing rush periods</li>
+                <li>Identify exact gaps suitable for flexible part-time support</li>
+              </ul>
+            </div>
+            <div class="solution-foot">
+              <span style="color: var(--text-muted);">Core Intelligence Module</span>
+              <a href="#dashboard" class="solution-link">Test Surge Simulator →</a>
+            </div>
+          </article>
+
+          <article class="solution-card supporting reveal">
+            <div>
+              <div class="solution-head">
+                <div class="card-icon" style="margin-bottom: 0; color: var(--violet-soft); border-color: rgba(139,92,246,0.38);" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </div>
+                <span class="solution-letter">D • Supporting Feature</span>
+              </div>
+              <h3>Student Talent Matching</h3>
+              <p>Connect businesses with students seeking flexible part-time work whenever workforce forecasts call for extra hands.</p>
+              <ul class="solution-bullets">
+                <li>Match skill-based student assistants to short-term shift needs</li>
+                <li>Support hospitality, creative, event, and admin roles</li>
+                <li>Turn peak-period staffing gaps into meaningful student work</li>
+              </ul>
+            </div>
+            <div class="solution-foot">
+              <span style="color: var(--text-muted);">Supporting Workforce Extension</span>
+              <a href="#opportunities" class="solution-link">Explore Sample Roles →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4 — INTERACTIVE BUSINESS DASHBOARD (DEMO DATA)
+         ==================================================================== -->
+    <section id="dashboard" class="section section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Business Dashboard</span>
+          <h2 class="section-title">Interactive Business Intelligence Console</h2>
+          <p class="section-subtitle">
+            Explore how VYNTRO AI brings together total sales, predicted demand, inventory recommendations, and workforce planning insights for small businesses.
+          </p>
+        </div>
+
+        <div class="demo-notice-bar reveal" role="note" aria-label="Demo Data Notice">
+          <div class="demo-notice-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>
+              <strong>DEMO DATA:</strong> All metrics, trend charts, inventory recommendations, and staffing estimates below are simulated sample data for interactive demonstration—not live AI predictions.
+            </span>
+          </div>
+          <span class="demo-badge">Simulated Preview</span>
+        </div>
+
+        <div class="glass-card dashboard-panel reveal">
+          <!-- Toolbar -->
+          <div class="dash-toolbar">
+            <div class="dash-control-group">
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Business Profile:</span>
+              <div class="seg-tabs" role="group" aria-label="Sample business profile">
+                <button type="button" class="seg-tab active" data-profile="cafe">Cafe &amp; Bakery</button>
+                <button type="button" class="seg-tab" data-profile="retail">Boutique Retail</button>
+                <button type="button" class="seg-tab" data-profile="events">Event Studio</button>
+              </div>
+            </div>
+
+            <div class="dash-control-group">
+              <div class="seg-tabs" role="group" aria-label="Timeframe selector">
+                <button type="button" class="seg-tab" data-range="7D">7D</button>
+                <button type="button" class="seg-tab active" data-range="30D">30D</button>
+                <button type="button" class="seg-tab" data-range="90D">90D</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="dash-refresh-btn">Simulate Update</button>
+              <button type="button" class="btn btn-outline btn-sm" id="dash-reset-btn">Reset Demo</button>
+            </div>
+          </div>
+
+          <!-- 4 Core Business KPIs -->
+          <div class="dash-kpi-grid">
+            <div class="dash-kpi">
+              <div class="dash-kpi-top">
+                <span class="dash-kpi-name">Total Sales</span>
+                <span class="demo-badge">DEMO DATA</span>
+              </div>
+              <div class="dash-kpi-val" id="kpi-sales">$48,650</div>
+              <div class="dash-kpi-sub"><span class="delta-good" id="kpi-sales-delta">+14.2%</span> vs previous period</div>
+            </div>
+
+            <div class="dash-kpi">
+              <div class="dash-kpi-top">
+                <span class="dash-kpi-name">Predicted Demand</span>
+                <span class="demo-badge">DEMO DATA</span>
+              </div>
+              <div class="dash-kpi-val" id="kpi-demand">1,940 orders</div>
+              <div class="dash-kpi-sub"><span class="delta-good" id="kpi-demand-delta">+18.5%</span> expected next cycle</div>
+            </div>
+
+            <div class="dash-kpi">
+              <div class="dash-kpi-top">
+                <span class="dash-kpi-name">Inventory Status</span>
+                <span class="demo-badge">DEMO DATA</span>
+              </div>
+              <div class="dash-kpi-val" id="kpi-inventory">88% Optimal</div>
+              <div class="dash-kpi-sub"><span class="delta-warn" id="kpi-inventory-note">2 items need reorder</span></div>
+            </div>
+
+            <div class="dash-kpi">
+              <div class="dash-kpi-top">
+                <span class="dash-kpi-name">Est. Staff Requirements</span>
+                <span class="demo-badge">DEMO DATA</span>
+              </div>
+              <div class="dash-kpi-val" id="kpi-staff">11 Staff / Day</div>
+              <div class="dash-kpi-sub" id="kpi-staff-note">Includes 3 peak flex shifts</div>
+            </div>
+          </div>
+
+          <!-- Sales Trend Chart + Staffing Period Chart -->
+          <div class="dash-main-grid">
+            <div class="dash-subcard">
+              <div class="dash-subcard-head">
+                <div>
+                  <div class="dash-subcard-title">Sales Trend &amp; Predicted Demand (DEMO DATA)</div>
+                  <div class="dash-subcard-sub">Hover or tap points to compare sample sales vs. simulated demand</div>
+                </div>
+                <div class="legend-inline">
+                  <span><span class="dot" style="background: #38bdf8;"></span>Total Sales (Demo)</span>
+                  <span><span class="dot" style="background: #a78bfa;"></span>Predicted Demand (Demo)</span>
+                </div>
+              </div>
+              <div class="canvas-container">
+                <canvas id="sales-trend-canvas"></canvas>
+                <div class="chart-tooltip" id="sales-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="dash-subcard">
+              <div class="dash-subcard-head">
+                <div>
+                  <div class="dash-subcard-title">Staff Needed by Period (DEMO DATA)</div>
+                  <div class="dash-subcard-sub">Responds live to the Expected Demand Surge slider</div>
+                </div>
+                <div class="legend-inline">
+                  <span><span class="dot" style="background: #2563eb;"></span>Core Staff</span>
+                  <span><span class="dot" style="background: #7c3aed;"></span>Flex Student Shifts</span>
+                </div>
+              </div>
+              <div class="canvas-container">
+                <canvas id="staff-bar-canvas"></canvas>
+                <div class="chart-tooltip" id="staff-tooltip"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inventory Recommendations + Workforce Planning Insights -->
+          <div class="dash-bottom-grid">
+            <div class="dash-subcard">
+              <div class="dash-subcard-head">
+                <div>
+                  <div class="dash-subcard-title">Inventory Recommendations (DEMO DATA)</div>
+                  <div class="dash-subcard-sub">Filter stock alerts or test a simulated restock plan</div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                  <select id="inv-status-filter" class="input-control" aria-label="Filter inventory status" style="width: auto; padding: 6px 10px; font-size: 0.8rem;">
+                    <option value="all">All Statuses</option>
+                    <option value="low">Reorder Soon</option>
+                    <option value="excess">Overstock Risk</option>
+                    <option value="ok">Healthy</option>
+                  </select>
+                  <button type="button" class="btn btn-outline btn-sm" id="apply-restock-btn">Simulate Restock Plan</button>
+                </div>
+              </div>
+              <div style="overflow-x: auto;">
+                <table class="inventory-table">
+                  <thead>
+                    <tr>
+                      <th>Item / Category</th>
+                      <th>Current Stock</th>
+                      <th>Recommended</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dash-subcard">
+              <div class="dash-subcard-head">
+                <div>
+                  <div class="dash-subcard-title">Workforce Planning Insights (DEMO DATA)</div>
+                  <div class="dash-subcard-sub">Adjust expected demand surge to simulate staffing needs</div>
+                </div>
+              </div>
+
+              <div class="workforce-sim">
+                <div class="slider-box">
+                  <div class="slider-head">
+                    <span>Expected Demand Surge (Demo Simulator)</span>
+                    <span id="surge-label" style="color: var(--blue-bright);">+15%</span>
+                  </div>
+                  <input type="range" id="surge-slider" class="range-input" min="0" max="50" step="5" value="15" aria-label="Expected demand surge percentage" />
+                </div>
+
+                <div class="wf-insight-list" id="wf-insights-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5 — HOW IT WORKS
+         ==================================================================== -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Simple 4-Step Process</span>
+          <h2 class="section-title">How VYNTRO AI Works</h2>
+          <p class="section-subtitle">
+            Built for busy small business owners—turn everyday operational figures into clear demand, inventory, and staffing actions without data-science complexity.
+          </p>
+        </div>
+
+        <div class="steps-wrapper">
+          <div class="steps-connector" aria-hidden="true"></div>
+          <div class="steps-grid">
+            <article class="step-card reveal">
+              <div class="step-top">
+                <div class="step-num">1</div>
+                <span class="step-phase">Input</span>
+              </div>
+              <h3>Enter Operational Information</h3>
+              <p>Business enters basic operational information such as recent sales history, current stock levels, and typical shift coverage.</p>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-top">
+                <div class="step-num">2</div>
+                <span class="step-phase">Analysis</span>
+              </div>
+              <h3>Platform Analyses Your Data</h3>
+              <p>Platform analyses the provided information to detect demand cycles, inventory bottlenecks, and high-traffic staffing windows.</p>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-top">
+                <div class="step-num">3</div>
+                <span class="step-phase">AI Insights</span>
+              </div>
+              <h3>Generate Recommendations</h3>
+              <p>AI-assisted insights generate practical recommendations for stock replenishment, demand preparation, and period staffing.</p>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-top">
+                <div class="step-num">4</div>
+                <span class="step-phase">Decision</span>
+              </div>
+              <h3>Smarter Operational Decisions</h3>
+              <p>Businesses make smarter operational decisions—cutting waste and tapping flexible student talent whenever extra hands are needed.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6 — STUDENT OPPORTUNITIES (Supporting Talent Feature)
+         ==================================================================== -->
+    <section id="opportunities" class="section section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-secondary"><span class="eyebrow-dot" aria-hidden="true"></span>Supporting Feature • Talent Matching</span>
+          <h2 class="section-title">Turning Student Potential Into Opportunity.</h2>
+          <p class="section-subtitle">
+            When VYNTRO AI workforce planning identifies peak periods or short-term project demand, businesses can seamlessly connect with students seeking flexible, skill-based part-time work.
+          </p>
+        </div>
+
+        <div class="supporting-note reveal">
+          <span>
+            <strong>Supporting Talent Matching:</strong> Business intelligence is VYNTRO AI's primary focus—this flexible talent network serves as the supporting layer that helps small businesses fill forecasted shift gaps.
+          </span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);" id="opp-count-label">Showing 5 of 5 sample roles</span>
+        </div>
+
+        <div class="opp-toolbar reveal">
+          <div class="opp-search-row">
+            <div class="search-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="text"
+                id="opp-search"
+                class="input-control"
+                placeholder="Search opportunities by title, skill, or schedule (e.g. Cafe, Social Media, Design, Weekend)..."
+                aria-label="Search student opportunities"
+              />
+              <button type="button" class="clear-btn" id="opp-clear-btn" aria-label="Clear search">✕</button>
+            </div>
+
+            <select id="opp-mode-filter" class="input-control" aria-label="Filter by work mode" style="width: auto; min-width: 155px;">
+              <option value="All">All Work Modes</option>
+              <option value="On-site">On-site</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+
+            <button type="button" class="btn btn-outline" id="opp-saved-toggle">
+              Saved (<span id="opp-saved-count">0</span>)
+            </button>
+          </div>
+
+          <div class="opp-filter-bar">
+            <div class="pill-group" id="opp-category-group" role="group" aria-label="Filter by opportunity category">
+              <button type="button" class="filter-pill active" data-cat="All">All Categories</button>
+              <button type="button" class="filter-pill" data-cat="Hospitality &amp; Events">Hospitality &amp; Events</button>
+              <button type="button" class="filter-pill" data-cat="Marketing &amp; Creative">Marketing &amp; Creative</button>
+              <button type="button" class="filter-pill" data-cat="Operations &amp; Admin">Operations &amp; Admin</button>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--text-muted);">Sample demonstration listings</span>
+          </div>
+        </div>
+
+        <div class="opp-grid" id="opp-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7 — ABOUT VYNTRO AI
+         ==================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>About VYNTRO AI</span>
+          <h2 class="section-title">Accessible AI for Small Businesses. Meaningful Pathways for Students.</h2>
+          <p class="section-subtitle">
+            Smart Business. Smarter Opportunities. Our vision unites practical business intelligence with flexible workforce access.
+          </p>
+        </div>
+
+        <div class="about-layout">
+          <div class="glass-card about-card reveal">
+            <div>
+              <h3>Our Vision &amp; Mission</h3>
+              <p>
+                Small businesses power local communities, yet they rarely have access to the demand forecasting, inventory optimisation, and workforce planning tools built for large enterprises. VYNTRO AI exists to bridge that divide—making intelligent operational tools clear, accessible, and practical for everyday business owners.
+              </p>
+              <p>
+                At the same time, when smarter forecasting reveals busy weekends, seasonal surges, or digital workload spikes, lean teams need agile support. By connecting businesses with students seeking flexible, skill-based part-time work, VYNTRO AI turns operational challenges into meaningful earning and career-building opportunities.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+              <a href="#dashboard" class="btn btn-primary btn-sm">Try Demo Dashboard</a>
+              <a href="#contact" class="btn btn-outline btn-sm">Partner With Us</a>
+            </div>
+          </div>
+
+          <div class="vision-pillars">
+            <div class="vision-item reveal">
+              <div class="card-icon" style="margin-bottom: 0; flex-shrink: 0;" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h4>Business-First Intelligence</h4>
+                <p>Engineered around real small-business KPIs: demand stability, inventory efficiency, and cost-effective shift coverage.</p>
+              </div>
+            </div>
+
+            <div class="vision-item reveal">
+              <div class="card-icon" style="margin-bottom: 0; flex-shrink: 0;" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4>Transparent &amp; Responsible Design</h4>
+                <p>Clear explanations behind every recommendation—with demonstration analytics explicitly labeled throughout this preview.</p>
+              </div>
+            </div>
+
+            <div class="vision-item reveal">
+              <div class="card-icon" style="margin-bottom: 0; flex-shrink: 0; color: var(--violet-soft); border-color: rgba(139,92,246,0.38);" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                  <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                  <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+              </div>
+              <div>
+                <h4>Mutual Value Creation</h4>
+                <p>Small businesses gain reliable peak-period capacity while students earn flexible income and practical workplace experience.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8 — CONTACT
+         ==================================================================== -->
+    <section id="contact" class="section section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Contact</span>
+          <h2 class="section-title">Get in Touch With VYNTRO AI</h2>
+          <p class="section-subtitle">
+            Interested in AI demand forecasting, inventory optimisation, workforce planning, or flexible student talent matching? Send your inquiry using the interactive form below.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="glass-card contact-card reveal">
+            <h3 style="font-size: 1.25rem; margin-bottom: 10px;">How We Can Help</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);">
+              Share your business operational needs or student participation interest. You can also explore questions immediately using the Botpress AI Assistant placeholder in the bottom-right corner.
+            </p>
+
+            <div class="contact-highlights">
+              <div class="contact-highlight">
+                <strong>For Small Businesses</strong>
+                <span>Explore AI demand forecasting, inventory recommendations, and workforce scheduling tools.</span>
+              </div>
+              <div class="contact-highlight">
+                <strong>For Workforce &amp; Student Talent</strong>
+                <span>Learn how flexible student part-time matching supports peak operational periods.</span>
+              </div>
+              <div class="contact-highlight">
+                <strong>Local Front-End Form Notice</strong>
+                <span>This standalone HTML experience validates and confirms inquiries directly in your browser without requiring a backend server.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card contact-card reveal">
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="c-name">Full Name</label>
+                  <input type="text" id="c-name" class="input-control" placeholder="Enter your full name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-email">Email Address</label>
+                  <input type="email" id="c-email" class="input-control" placeholder="Enter your email address" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-role">I am contacting as a</label>
+                  <select id="c-role" class="input-control">
+                    <option value="Small Business Owner / Manager">Small Business Owner / Manager</option>
+                    <option value="Operations / HR Lead">Operations / HR Lead</option>
+                    <option value="Student / Flexible Talent">Student / Flexible Talent</option>
+                    <option value="General Visitor">General Visitor</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-topic">Topic</label>
+                  <select id="c-topic" class="input-control">
+                    <option value="Demand &amp; Inventory Analytics">Demand &amp; Inventory Analytics</option>
+                    <option value="Workforce Planning">Workforce Planning</option>
+                    <option value="Student Talent Matching">Student Talent Matching</option>
+                    <option value="Product Feedback">Product Feedback</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="c-message">Message</label>
+                  <textarea id="c-message" class="input-control" placeholder="Share your business challenges, questions, or feedback (minimum 10 characters)..." required></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+              <div id="contact-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       SECTION 9 — FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand" style="margin-bottom: 14px;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 6.5L12 19L19 6.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>
+              <span class="brand-name">VYNTRO AI</span>
+              <span class="brand-tagline">Smart Business. Smarter Opportunities.</span>
+            </span>
+          </a>
+          <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 320px;">
+            AI-powered business intelligence and workforce optimisation for small businesses—supported by flexible, skill-based student talent matching.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#problems">Small Business Challenges</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About VYNTRO AI</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Business Solutions</h4>
+          <ul>
+            <li><a href="#solutions">AI Demand Forecasting</a></li>
+            <li><a href="#solutions">Smart Inventory Management</a></li>
+            <li><a href="#solutions">Intelligent Workforce Planning</a></li>
+            <li><a href="#dashboard">Business Dashboard (Demo)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Student Opportunities</h4>
+          <ul>
+            <li><a href="#opportunities" data-footer-cat="All">Explore Part-Time Roles</a></li>
+            <li><a href="#opportunities" data-footer-cat="Hospitality &amp; Events">Hospitality &amp; Events</a></li>
+            <li><a href="#opportunities" data-footer-cat="Marketing &amp; Creative">Marketing &amp; Creative</a></li>
+            <li><a href="#opportunities" data-footer-cat="Operations &amp; Admin">Operations &amp; Admin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 VYNTRO AI. All rights reserved.</span>
+        <span>Smart Business. Smarter Opportunities. • Dashboard analytics use DEMO DATA.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Modal Dialog (Opportunity Details / Student Interest Form)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size: 1.2rem;">VYNTRO AI</h3>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       Botpress Chatbot Integration Placeholder
+       Developer Note: To connect a live Botpress bot later, include your
+       Botpress Webchat inject.js + init script here and remove #bp-placeholder.
+       ====================================================================== -->
+  <div id="bp-placeholder">
+    <div class="bp-window" id="bp-window" role="region" aria-label="Botpress Chatbot Placeholder">
+      <div class="bp-head">
+        <div>
+          <div style="font-weight: 700; font-size: 0.94rem;">VYNTRO AI Assistant</div>
+          <div style="font-size: 0.72rem; opacity: 0.9;">Botpress Integration Placeholder</div>
+        </div>
+        <button type="button" class="icon-btn" id="bp-close" aria-label="Close chatbot" style="width: 34px; height: 34px; background: rgba(255,255,255,0.16); color: #ffffff; border-color: rgba(255,255,255,0.28);">✕</button>
+      </div>
+
+      <div class="bp-note">
+        <strong>Botpress Placeholder:</strong> Local assistant simulation. Connect your live Botpress <code>botId</code> / <code>webchat</code> script when ready.
+      </div>
+
+      <div class="bp-messages" id="bp-messages">
+        <div class="bp-msg bot">
+          Welcome to <strong>VYNTRO AI</strong> ("Smart Business. Smarter Opportunities."). Ask how we help small businesses forecast demand, manage inventory, plan staffing, or connect with flexible student talent.
+        </div>
+      </div>
+
+      <div class="bp-chips">
+        <button type="button" class="bp-chip" data-q="How does demand forecasting help small businesses?">Demand forecasting</button>
+        <button type="button" class="bp-chip" data-q="Is the business dashboard data real?">About Demo Data</button>
+        <button type="button" class="bp-chip" data-q="What student roles are available?">Student roles</button>
+      </div>
+
+      <form class="bp-form" id="bp-form">
+        <input type="text" id="bp-input" placeholder="Type a message..." autocomplete="off" aria-label="Chat message" />
+        <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      </form>
+    </div>
+
+    <button type="button" class="bp-launcher" id="bp-launcher" aria-expanded="false" aria-controls="bp-window">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="bp-launcher-text">VYNTRO AI Chat</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       Vanilla JavaScript (Zero Dependencies, Works Directly via file://)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      document.documentElement.classList.add('js-ready');
+
+      /* ------------------------------------------------------------------
+         Safe Storage Helper (compatible with strict file:// policies)
+         ------------------------------------------------------------------ */
+      var safeStorage = {
+        get: function (key, fallback) {
+          try {
+            var raw = window.localStorage.getItem(key);
+            return raw !== null ? JSON.parse(raw) : fallback;
+          } catch (err) {
+            return fallback;
+          }
+        },
+        set: function (key, val) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (err) {
+            /* No-op if localStorage is blocked */
+          }
+        }
+      };
+
+      /* ------------------------------------------------------------------
+         Toast & HTML Escaping Utilities
+         ------------------------------------------------------------------ */
+      var toastStack = document.getElementById('toast-stack');
+      function showToast(msg) {
+        var item = document.createElement('div');
+        item.className = 'toast-item';
+        item.textContent = msg;
+        toastStack.appendChild(item);
+        setTimeout(function () {
+          item.style.opacity = '0';
+          item.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () {
+            if (item.parentNode) item.parentNode.removeChild(item);
+          }, 260);
+        }, 3200);
+      }
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Responsive Navigation, Scroll Spy & Progress Bar
+         ------------------------------------------------------------------ */
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var desktopLinks = document.querySelectorAll('#desktop-nav .nav-link');
+      var mobileLinks = document.querySelectorAll('.mobile-link');
+      var scrollProgress = document.getElementById('scroll-progress');
+
+      mobileBtn.addEventListener('click', function () {
+        var open = mobileDrawer.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileDrawer.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      var navSections = Array.prototype.slice.call(document.querySelectorAll('main > section[id]'));
+      function syncNavOnScroll() {
+        var pos = window.scrollY + 135;
+        var current = navSections.length ? navSections[0].id : 'home';
+        for (var i = 0; i < navSections.length; i++) {
+          if (navSections[i].offsetTop <= pos) {
+            current = navSections[i].id;
+          }
+        }
+        desktopLinks.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        scrollProgress.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', syncNavOnScroll, { passive: true });
+      syncNavOnScroll();
+
+      document.getElementById('nav-demo-btn').addEventListener('click', function () {
+        var dash = document.getElementById('dashboard');
+        if (dash) dash.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ------------------------------------------------------------------
+         Scroll Reveal Observer
+         ------------------------------------------------------------------ */
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('in-view'); });
+      }
+
+      /* ------------------------------------------------------------------
+         Animated Hero Statistics
+         ------------------------------------------------------------------ */
+      function animateCounters() {
+        var els = document.querySelectorAll('[data-count-to]');
+        els.forEach(function (el) {
+          var target = parseFloat(el.getAttribute('data-count-to'));
+          var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          var suffix = el.getAttribute('data-suffix') || '';
+          var duration = 1000;
+          var start = null;
+
+          function tick(ts) {
+            if (!start) start = ts;
+            var progress = Math.min((ts - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var current = target * eased;
+            el.textContent = current.toFixed(decimals) + suffix;
+            if (progress < 1) {
+              window.requestAnimationFrame(tick);
+            } else {
+              el.textContent = target.toFixed(decimals) + suffix;
+            }
+          }
+          window.requestAnimationFrame(tick);
+        });
+      }
+      animateCounters();
+
+      /* ------------------------------------------------------------------
+         Hero Interactive Intelligence Preview Tabs
+         ------------------------------------------------------------------ */
+      var heroViews = {
+        demand: {
+          kpi1Label: 'Customer Demand Trend',
+          kpi1Val: '+22.6%',
+          kpi1Sub: 'Projected 14-day peak (Demo)',
+          kpi2Label: 'Business Performance Index',
+          kpi2Val: '92 / 100',
+          kpi2Sub: 'Inventory & margin health (Demo)',
+          chartTitle: '7-Day Demand & Sales Velocity (Demo)',
+          chartStatus: 'AI Forecast Active',
+          mainPath: 'M8 66 L68 58 L128 48 L188 53 L248 34 L308 26 L372 12',
+          areaPath: 'M8 66 L68 58 L128 48 L188 53 L248 34 L308 26 L372 12 L372 84 L8 84 Z',
+          forecastPath: 'M8 64 L68 55 L128 45 L188 42 L248 30 L308 21 L372 9',
+          mid: { x: 248, y: 34 },
+          end: { x: 372, y: 12 },
+          sig1Title: 'Workforce Requirement Estimate',
+          sig1Sub: 'Weekend peak shift coverage',
+          sig1Tag: '+3 Flex Staff Needed',
+          sig2Title: 'Supporting Student Talent Pool',
+          sig2Sub: 'Pre-matched part-time support roles',
+          sig2Tag: '5 Sample Roles Ready'
+        },
+        inventory: {
+          kpi1Label: 'Stock Optimal Coverage',
+          kpi1Val: '88%',
+          kpi1Sub: '2 reorder alerts flagged (Demo)',
+          kpi2Label: 'Waste Reduction Potential',
+          kpi2Val: '-31.0%',
+          kpi2Sub: 'Overstock trim target (Demo)',
+          chartTitle: 'Stock Buffer vs. Reorder Threshold (Demo)',
+          chartStatus: 'Replenishment Ready',
+          mainPath: 'M8 28 L68 34 L128 44 L188 52 L248 60 L308 30 L372 22',
+          areaPath: 'M8 28 L68 34 L128 44 L188 52 L248 60 L308 30 L372 22 L372 84 L8 84 Z',
+          forecastPath: 'M8 32 L68 35 L128 38 L188 40 L248 42 L308 26 L372 18',
+          mid: { x: 248, y: 60 },
+          end: { x: 372, y: 22 },
+          sig1Title: 'Priority Reorder Alert',
+          sig1Sub: 'Specialty coffee beans & packaging packs',
+          sig1Tag: '2 Items Flagged',
+          sig2Title: 'Overstock Advisory',
+          sig2Sub: 'Slow-moving flour stock adjustment',
+          sig2Tag: 'Save Working Cash'
+        },
+        workforce: {
+          kpi1Label: 'Estimated Daily Coverage',
+          kpi1Val: '11 Staff',
+          kpi1Sub: '8 core + 3 flexible shifts (Demo)',
+          kpi2Label: 'Peak Shift Readiness',
+          kpi2Val: '96%',
+          kpi2Sub: 'Fri–Sun rush alignment (Demo)',
+          chartTitle: 'Weekly Shift Demand Curve (Demo)',
+          chartStatus: 'Shift Model Active',
+          mainPath: 'M8 62 L68 60 L128 54 L188 46 L248 24 L308 16 L372 28',
+          areaPath: 'M8 62 L68 60 L128 54 L188 46 L248 24 L308 16 L372 28 L372 84 L8 84 Z',
+          forecastPath: 'M8 58 L68 57 L128 50 L188 42 L248 20 L308 13 L372 24',
+          mid: { x: 248, y: 24 },
+          end: { x: 308, y: 16 },
+          sig1Title: 'Weekend Rush Coverage',
+          sig1Sub: 'Peak customer flow 11:00–16:00',
+          sig1Tag: '+3 Student Shifts',
+          sig2Title: 'Matched Role Suggestion',
+          sig2Sub: 'Cafe Assistant & Event Coordinator',
+          sig2Tag: 'View Talent Pool'
+        }
+      };
+
+      document.querySelectorAll('[data-hero-view]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-hero-view');
+          var v = heroViews[key];
+          if (!v) return;
+          document.querySelectorAll('[data-hero-view]').forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.getElementById('hero-kpi1-label').textContent = v.kpi1Label;
+          document.getElementById('hero-kpi1-val').textContent = v.kpi1Val;
+          document.getElementById('hero-kpi1-sub').textContent = v.kpi1Sub;
+          document.getElementById('hero-kpi2-label').textContent = v.kpi2Label;
+          document.getElementById('hero-kpi2-val').textContent = v.kpi2Val;
+          document.getElementById('hero-kpi2-sub').textContent = v.kpi2Sub;
+          document.getElementById('hero-chart-title').textContent = v.chartTitle;
+          document.getElementById('hero-chart-status').textContent = v.chartStatus;
+          document.getElementById('hero-main-path').setAttribute('d', v.mainPath);
+          document.getElementById('hero-area-path').setAttribute('d', v.areaPath);
+          document.getElementById('hero-forecast-path').setAttribute('d', v.forecastPath);
+          document.getElementById('hero-dot-mid').setAttribute('cx', v.mid.x);
+          document.getElementById('hero-dot-mid').setAttribute('cy', v.mid.y);
+          document.getElementById('hero-dot-end').setAttribute('cx', v.end.x);
+          document.getElementById('hero-dot-end').setAttribute('cy', v.end.y);
+          document.getElementById('hero-sig1-title').textContent = v.sig1Title;
+          document.getElementById('hero-sig1-sub').textContent = v.sig1Sub;
+          document.getElementById('hero-sig1-tag').textContent = v.sig1Tag;
+          document.getElementById('hero-sig2-title').textContent = v.sig2Title;
+          document.getElementById('hero-sig2-sub').textContent = v.sig2Sub;
+          document.getElementById('hero-sig2-tag').textContent = v.sig2Tag;
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         SECTION 4 — Interactive Business Dashboard (DEMO DATA)
+         ------------------------------------------------------------------ */
+      var dashboardProfiles = {
+        cafe: {
+          label: 'Cafe & Bakery',
+          ranges: {
+            '7D': {
+              salesNum: 11420, salesDelta: '+10.6%',
+              demandNum: 468, demandUnit: 'orders', demandDelta: '+13.4%',
+              invStatus: '90% Optimal', invNote: '1 item near reorder point',
+              labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              sales: [1.2, 1.3, 1.4, 1.5, 1.9, 2.2, 1.9],
+              demand: [1.25, 1.35, 1.48, 1.6, 2.05, 2.38, 2.1],
+              staffByDay: [
+                { day: 'Mon', core: 6, flex: 1 },
+                { day: 'Tue', core: 6, flex: 1 },
+                { day: 'Wed', core: 6, flex: 2 },
+                { day: 'Thu', core: 7, flex: 2 },
+                { day: 'Fri', core: 7, flex: 3 },
+                { day: 'Sat', core: 8, flex: 4 },
+                { day: 'Sun', core: 8, flex: 3 }
+              ]
+            },
+            '30D': {
+              salesNum: 48650, salesDelta: '+14.2%',
+              demandNum: 1940, demandUnit: 'orders', demandDelta: '+18.5%',
+              invStatus: '88% Optimal', invNote: '2 items need reorder',
+              labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5*', 'Wk 6*'],
+              sales: [10.4, 11.2, 12.6, 14.4, 15.2, 16.5],
+              demand: [10.8, 11.8, 13.1, 14.9, 16.1, 17.6],
+              staffByDay: [
+                { day: 'Mon', core: 6, flex: 1 },
+                { day: 'Tue', core: 6, flex: 1 },
+                { day: 'Wed', core: 7, flex: 2 },
+                { day: 'Thu', core: 7, flex: 2 },
+                { day: 'Fri', core: 8, flex: 3 },
+                { day: 'Sat', core: 8, flex: 5 },
+                { day: 'Sun', core: 8, flex: 4 }
+              ]
+            },
+            '90D': {
+              salesNum: 149200, salesDelta: '+19.8%',
+              demandNum: 5880, demandUnit: 'orders', demandDelta: '+22.1%',
+              invStatus: '86% Optimal', invNote: 'Seasonal pastry surge ahead',
+              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May*', 'Jun*'],
+              sales: [42, 46, 51, 56, 61, 67],
+              demand: [43, 48, 53, 59, 65, 71],
+              staffByDay: [
+                { day: 'Mon', core: 7, flex: 1 },
+                { day: 'Tue', core: 7, flex: 2 },
+                { day: 'Wed', core: 7, flex: 2 },
+                { day: 'Thu', core: 8, flex: 2 },
+                { day: 'Fri', core: 8, flex: 4 },
+                { day: 'Sat', core: 9, flex: 5 },
+                { day: 'Sun', core: 9, flex: 4 }
+              ]
+            }
+          },
+          inventory: [
+            { item: 'Specialty Coffee Beans (kg)', current: '18 kg', rec: '42 kg', status: 'low', label: 'Reorder Soon' },
+            { item: 'Oat & Dairy Milk Cartons', current: '110 units', rec: '125 units', status: 'ok', label: 'Healthy' },
+            { item: 'Artisan Pastry Flour', current: '95 kg', rec: '65 kg', status: 'excess', label: 'Overstock Risk' },
+            { item: 'Takeaway Cup Packs', current: '24 packs', rec: '40 packs', status: 'low', label: 'Reorder Soon' }
+          ],
+          baseStaff: 8,
+          staffUnit: 'Day',
+          roleHint: 'Cafe Assistant'
+        },
+        retail: {
+          label: 'Boutique Retail',
+          ranges: {
+            '7D': {
+              salesNum: 16900, salesDelta: '+11.4%',
+              demandNum: 312, demandUnit: 'orders', demandDelta: '+14.0%',
+              invStatus: '91% Optimal', invNote: '1 SKU category low',
+              labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              sales: [1.7, 1.8, 2.0, 2.3, 2.9, 3.4, 2.8],
+              demand: [1.8, 1.9, 2.1, 2.5, 3.1, 3.7, 3.0],
+              staffByDay: [
+                { day: 'Mon', core: 5, flex: 1 },
+                { day: 'Tue', core: 5, flex: 1 },
+                { day: 'Wed', core: 5, flex: 1 },
+                { day: 'Thu', core: 6, flex: 2 },
+                { day: 'Fri', core: 6, flex: 3 },
+                { day: 'Sat', core: 7, flex: 4 },
+                { day: 'Sun', core: 6, flex: 3 }
+              ]
+            },
+            '30D': {
+              salesNum: 72400, salesDelta: '+16.9%',
+              demandNum: 1340, demandUnit: 'orders', demandDelta: '+20.2%',
+              invStatus: '85% Optimal', invNote: '2 seasonal lines low',
+              labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5*', 'Wk 6*'],
+              sales: [15.8, 17.1, 18.6, 20.9, 22.1, 24.0],
+              demand: [16.2, 17.8, 19.4, 21.8, 23.4, 25.2],
+              staffByDay: [
+                { day: 'Mon', core: 5, flex: 1 },
+                { day: 'Tue', core: 5, flex: 1 },
+                { day: 'Wed', core: 6, flex: 1 },
+                { day: 'Thu', core: 6, flex: 2 },
+                { day: 'Fri', core: 7, flex: 3 },
+                { day: 'Sat', core: 7, flex: 4 },
+                { day: 'Sun', core: 7, flex: 3 }
+              ]
+            },
+            '90D': {
+              salesNum: 218500, salesDelta: '+23.1%',
+              demandNum: 4120, demandUnit: 'orders', demandDelta: '+25.4%',
+              invStatus: '89% Optimal', invNote: 'Summer collection ramp-up',
+              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May*', 'Jun*'],
+              sales: [62, 68, 74, 81, 88, 95],
+              demand: [64, 71, 78, 86, 93, 102],
+              staffByDay: [
+                { day: 'Mon', core: 6, flex: 1 },
+                { day: 'Tue', core: 6, flex: 1 },
+                { day: 'Wed', core: 6, flex: 2 },
+                { day: 'Thu', core: 7, flex: 2 },
+                { day: 'Fri', core: 7, flex: 3 },
+                { day: 'Sat', core: 8, flex: 4 },
+                { day: 'Sun', core: 7, flex: 3 }
+              ]
+            }
+          },
+          inventory: [
+            { item: 'Core Apparel — Size M', current: '22 units', rec: '55 units', status: 'low', label: 'Reorder Soon' },
+            { item: 'Everyday Accessories', current: '140 units', rec: '145 units', status: 'ok', label: 'Healthy' },
+            { item: 'Winter Outerwear Stock', current: '68 units', rec: '35 units', status: 'excess', label: 'Overstock Risk' },
+            { item: 'Eco Packaging Mailers', current: '90 units', rec: '220 units', status: 'low', label: 'Reorder Soon' }
+          ],
+          baseStaff: 7,
+          staffUnit: 'Day',
+          roleHint: 'Social Media Assistant'
+        },
+        events: {
+          label: 'Event Studio',
+          ranges: {
+            '7D': {
+              salesNum: 21300, salesDelta: '+15.8%',
+              demandNum: 14, demandUnit: 'bookings', demandDelta: '+18.0%',
+              invStatus: '93% Optimal', invNote: 'Audio kits ready',
+              labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              sales: [1.5, 1.8, 2.2, 3.0, 4.2, 5.1, 3.5],
+              demand: [1.6, 2.0, 2.4, 3.3, 4.6, 5.5, 3.8],
+              staffByDay: [
+                { day: 'Mon', core: 4, flex: 1 },
+                { day: 'Tue', core: 4, flex: 1 },
+                { day: 'Wed', core: 5, flex: 2 },
+                { day: 'Thu', core: 5, flex: 3 },
+                { day: 'Fri', core: 6, flex: 4 },
+                { day: 'Sat', core: 6, flex: 6 },
+                { day: 'Sun', core: 5, flex: 4 }
+              ]
+            },
+            '30D': {
+              salesNum: 89700, salesDelta: '+21.3%',
+              demandNum: 58, demandUnit: 'bookings', demandDelta: '+24.0%',
+              invStatus: '87% Optimal', invNote: '2 supply kits flagged',
+              labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5*', 'Wk 6*'],
+              sales: [18.2, 20.5, 24.1, 26.9, 29.0, 31.8],
+              demand: [19.0, 21.4, 25.5, 28.2, 30.8, 33.4],
+              staffByDay: [
+                { day: 'Mon', core: 4, flex: 1 },
+                { day: 'Tue', core: 4, flex: 2 },
+                { day: 'Wed', core: 5, flex: 2 },
+                { day: 'Thu', core: 5, flex: 3 },
+                { day: 'Fri', core: 6, flex: 5 },
+                { day: 'Sat', core: 6, flex: 6 },
+                { day: 'Sun', core: 5, flex: 4 }
+              ]
+            },
+            '90D': {
+              salesNum: 264000, salesDelta: '+26.4%',
+              demandNum: 172, demandUnit: 'bookings', demandDelta: '+28.9%',
+              invStatus: '90% Optimal', invNote: 'Festival season peak',
+              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May*', 'Jun*'],
+              sales: [74, 82, 91, 98, 108, 118],
+              demand: [76, 85, 95, 104, 114, 126],
+              staffByDay: [
+                { day: 'Mon', core: 5, flex: 1 },
+                { day: 'Tue', core: 5, flex: 2 },
+                { day: 'Wed', core: 5, flex: 3 },
+                { day: 'Thu', core: 6, flex: 3 },
+                { day: 'Fri', core: 6, flex: 5 },
+                { day: 'Sat', core: 7, flex: 6 },
+                { day: 'Sun', core: 6, flex: 5 }
+              ]
+            }
+          },
+          inventory: [
+            { item: 'Wireless Mic & Audio Kits', current: '6 sets', rec: '10 sets', status: 'low', label: 'Reorder Soon' },
+            { item: 'LED Stage Lighting Packs', current: '18 packs', rec: '18 packs', status: 'ok', label: 'Healthy' },
+            { item: 'Printed Backdrop Banners', current: '34 rolls', rec: '20 rolls', status: 'excess', label: 'Overstock Risk' },
+            { item: 'Event Check-in Tablets', current: '5 units', rec: '9 units', status: 'low', label: 'Reorder Soon' }
+          ],
+          baseStaff: 6,
+          staffUnit: 'Event',
+          roleHint: 'Event Coordinator'
+        }
+      };
+
+      var currentProfile = 'cafe';
+      var currentRange = '30D';
+      var jitterFactor = 1;
+      var restockSimulated = false;
+      var invFilter = 'all';
+
+      var salesCanvas = document.getElementById('sales-trend-canvas');
+      var staffCanvas = document.getElementById('staff-bar-canvas');
+      var salesTooltip = document.getElementById('sales-tooltip');
+      var staffTooltip = document.getElementById('staff-tooltip');
+      var surgeSlider = document.getElementById('surge-slider');
+      var surgeLabel = document.getElementById('surge-label');
+      var applyRestockBtn = document.getElementById('apply-restock-btn');
+      var invFilterSelect = document.getElementById('inv-status-filter');
+
+      var salesPointsCache = [];
+      var staffBarsCache = [];
+
+      function prepareCanvas(canvas) {
+        var rect = canvas.parentElement.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        var w = Math.max(260, rect.width);
+        var h = Math.max(210, rect.height);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx: ctx, w: w, h: h };
+      }
+
+      function drawRoundedTopRect(ctx, x, y, w, h, r) {
+        if (h <= 0 || w <= 0) return;
+        var radius = Math.min(r, w / 2, h);
+        ctx.beginPath();
+        ctx.moveTo(x, y + h);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawSalesTrendChart(hoverIdx) {
+        var c = prepareCanvas(salesCanvas);
+        var ctx = c.ctx;
+        var w = c.w;
+        var h = c.h;
+        var d = dashboardProfiles[currentProfile].ranges[currentRange];
+
+        var salesVals = d.sales.map(function (v) { return +(v * jitterFactor).toFixed(2); });
+        var demandVals = d.demand.map(function (v) { return +(v * jitterFactor).toFixed(2); });
+        var all = salesVals.concat(demandVals);
+        var maxV = Math.max.apply(null, all) * 1.15;
+        var minV = Math.min.apply(null, all) * 0.65;
+
+        var pad = { top: 20, right: 18, bottom: 32, left: 50 };
+        var pw = w - pad.left - pad.right;
+        var ph = h - pad.top - pad.bottom;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+        for (var i = 0; i <= 4; i++) {
+          var gy = pad.top + (ph * i) / 4;
+          var gval = maxV - ((maxV - minV) * i) / 4;
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, gy);
+          ctx.lineTo(w - pad.right, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('$' + gval.toFixed(1) + 'k', pad.left - 8, gy);
+        }
+
+        var n = d.labels.length;
+        function xAt(idx) { return pad.left + (pw * idx) / Math.max(1, n - 1); }
+        function yAt(val) { return pad.top + ph - ((val - minV) / (maxV - minV || 1)) * ph; }
+
+        if (typeof hoverIdx === 'number' && hoverIdx >= 0 && hoverIdx < n) {
+          var hx = xAt(hoverIdx);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hx, pad.top);
+          ctx.lineTo(hx, pad.top + ph);
+          ctx.stroke();
+        }
+
+        var grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph);
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.3)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.beginPath();
+        salesVals.forEach(function (v, idx) {
+          var x = xAt(idx);
+          var y = yAt(v);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(xAt(n - 1), pad.top + ph);
+        ctx.lineTo(xAt(0), pad.top + ph);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = '#a78bfa';
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        demandVals.forEach(function (v, idx) {
+          var x = xAt(idx);
+          var y = yAt(v);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        salesVals.forEach(function (v, idx) {
+          var x = xAt(idx);
+          var y = yAt(v);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        salesPointsCache = [];
+        d.labels.forEach(function (lbl, idx) {
+          var x = xAt(idx);
+          var ys = yAt(salesVals[idx]);
+          var yd = yAt(demandVals[idx]);
+          var isHovered = idx === hoverIdx;
+
+          ctx.fillStyle = isHovered ? '#ffffff' : '#94a3b8';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(lbl, x, pad.top + ph + 10);
+
+          ctx.fillStyle = '#a78bfa';
+          ctx.beginPath();
+          ctx.arc(x, yd, isHovered ? 5.2 : 3.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.arc(x, ys, isHovered ? 6 : 4.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          salesPointsCache.push({
+            idx: idx,
+            x: x,
+            ys: ys,
+            yd: yd,
+            label: lbl,
+            sales: salesVals[idx],
+            demand: demandVals[idx]
+          });
+        });
+      }
+
+      function getAdjustedStaffRows() {
+        var rows = dashboardProfiles[currentProfile].ranges[currentRange].staffByDay;
+        var surgePct = parseInt(surgeSlider.value, 10);
+        var bonusRatio = Math.max(0, (surgePct - 15) / 100);
+        return rows.map(function (r) {
+          var extraFlex = Math.round(r.flex * (1 + bonusRatio * 2.2));
+          if (surgePct === 0) extraFlex = Math.max(0, r.flex - 1);
+          return { day: r.day, core: r.core, flex: extraFlex };
+        });
+      }
+
+      function drawStaffBarChart(hoverIdx) {
+        var c = prepareCanvas(staffCanvas);
+        var ctx = c.ctx;
+        var w = c.w;
+        var h = c.h;
+        var rows = getAdjustedStaffRows();
+
+        var pad = { top: 20, right: 16, bottom: 32, left: 38 };
+        var pw = w - pad.left - pad.right;
+        var ph = h - pad.top - pad.bottom;
+
+        var maxStaff = 0;
+        rows.forEach(function (r) {
+          if (r.core + r.flex > maxStaff) maxStaff = r.core + r.flex;
+        });
+        maxStaff = Math.max(8, Math.ceil(maxStaff * 1.2));
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+        for (var i = 0; i <= 4; i++) {
+          var gy = pad.top + (ph * i) / 4;
+          var gval = Math.round(maxStaff - (maxStaff * i) / 4);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, gy);
+          ctx.lineTo(w - pad.right, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(gval), pad.left - 8, gy);
+        }
+
+        var slotW = pw / rows.length;
+        var barW = Math.min(34, slotW * 0.56);
+        staffBarsCache = [];
+
+        rows.forEach(function (r, idx) {
+          var x = pad.left + slotW * idx + (slotW - barW) / 2;
+          var total = r.core + r.flex;
+          var coreH = (r.core / maxStaff) * ph;
+          var flexH = (r.flex / maxStaff) * ph;
+          var yFlex = pad.top + ph - (coreH + flexH);
+          var yCore = pad.top + ph - coreH;
+
+          ctx.fillStyle = idx === hoverIdx ? '#38bdf8' : '#2563eb';
+          if (flexH <= 0) {
+            drawRoundedTopRect(ctx, x, yCore, barW, coreH, 5);
+          } else {
+            ctx.fillRect(x, yCore, barW, coreH);
+            ctx.fillStyle = idx === hoverIdx ? '#c4b5fd' : '#7c3aed';
+            drawRoundedTopRect(ctx, x, yFlex, barW, flexH, 5);
+          }
+
+          ctx.fillStyle = idx === hoverIdx ? '#ffffff' : '#94a3b8';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(r.day, x + barW / 2, pad.top + ph + 10);
+
+          staffBarsCache.push({
+            idx: idx,
+            x: x,
+            y: yFlex,
+            w: barW,
+            h: coreH + flexH,
+            day: r.day,
+            core: r.core,
+            flex: r.flex,
+            total: total
+          });
+        });
+      }
+
+      function renderInventoryAndWorkforce() {
+        var profile = dashboardProfiles[currentProfile];
+        var tbody = document.getElementById('inventory-tbody');
+        var rows = profile.inventory.map(function (row) {
+          var effectiveStatus = restockSimulated && row.status === 'low' ? 'ok' : row.status;
+          var effectiveLabel = restockSimulated && row.status === 'low' ? 'Restock Queued (Demo)' : row.label;
+          return { item: row.item, current: row.current, rec: row.rec, status: effectiveStatus, label: effectiveLabel };
+        }).filter(function (row) {
+          return invFilter === 'all' || row.status === invFilter;
+        });
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:18px;">No demo inventory items match this status filter.</td></tr>';
+        } else {
+          tbody.innerHTML = rows.map(function (row) {
+            return '<tr>' +
+              '<td style="font-weight:600; color:#fff;">' + esc(row.item) + '</td>' +
+              '<td>' + esc(row.current) + '</td>' +
+              '<td>' + esc(row.rec) + '</td>' +
+              '<td><span class="status-pill ' + row.status + '">' + esc(row.label) + '</span></td>' +
+            '</tr>';
+          }).join('');
+        }
+
+        updateWorkforceInsights();
+      }
+
+      function updateWorkforceInsights() {
+        var profile = dashboardProfiles[currentProfile];
+        var surge = parseInt(surgeSlider.value, 10);
+        surgeLabel.textContent = '+' + surge + '%';
+
+        var extraFlex = surge === 0 ? 1 : Math.max(1, Math.round((profile.baseStaff * surge) / 100) + 1);
+        var totalEstimated = profile.baseStaff + extraFlex;
+
+        document.getElementById('kpi-staff').textContent = totalEstimated + ' Staff / ' + profile.staffUnit;
+        document.getElementById('kpi-staff-note').textContent = 'Includes ' + extraFlex + ' peak flex shifts';
+
+        var listEl = document.getElementById('wf-insights-list');
+        listEl.innerHTML =
+          '<div class="wf-insight"><strong>Estimated Period Requirement (Demo):</strong> ' + totalEstimated + ' total staff (' + profile.baseStaff + ' core + ' + extraFlex + ' flexible shifts).</div>' +
+          '<div class="wf-insight"><strong>Peak Coverage Recommendation (Demo):</strong> Schedule ' + extraFlex + ' flexible part-time assistants for high-traffic windows instead of adding permanent overhead.</div>' +
+          '<div class="wf-insight"><strong>Suggested Student Match Role:</strong> <span style="color:var(--violet-soft); font-weight:600;">' + esc(profile.roleHint) + '</span> — <a href="#opportunities" style="color:var(--blue-bright); text-decoration:underline;">browse sample roles below</a>.</div>';
+      }
+
+      function renderDashboard() {
+        var profile = dashboardProfiles[currentProfile];
+        var d = profile.ranges[currentRange];
+
+        var scaledSales = Math.round(d.salesNum * jitterFactor);
+        var scaledDemand = Math.round(d.demandNum * jitterFactor);
+
+        document.getElementById('kpi-sales').textContent = '$' + scaledSales.toLocaleString();
+        document.getElementById('kpi-sales-delta').textContent = d.salesDelta;
+        document.getElementById('kpi-demand').textContent = scaledDemand.toLocaleString() + ' ' + d.demandUnit;
+        document.getElementById('kpi-demand-delta').textContent = d.demandDelta;
+        document.getElementById('kpi-inventory').textContent = restockSimulated ? '96% Optimal' : d.invStatus;
+        document.getElementById('kpi-inventory-note').textContent = restockSimulated ? 'Demo restock queued' : d.invNote;
+        applyRestockBtn.textContent = restockSimulated ? 'Reset Demo Stock' : 'Simulate Restock Plan';
+
+        drawSalesTrendChart(-1);
+        drawStaffBarChart(-1);
+        renderInventoryAndWorkforce();
+      }
+
+      function handleSalesPointer(clientX) {
+        var rect = salesCanvas.getBoundingClientRect();
+        var mx = clientX - rect.left;
+        var best = null;
+        var bestDist = Infinity;
+        salesPointsCache.forEach(function (pt) {
+          var dist = Math.abs(pt.x - mx);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = pt;
+          }
+        });
+        if (best && bestDist < 42) {
+          drawSalesTrendChart(best.idx);
+          salesTooltip.innerHTML =
+            '<strong>' + esc(best.label) + ' (DEMO DATA)</strong><br>' +
+            'Sales: <span style="color:#38bdf8;font-weight:700">$' + best.sales + 'k</span><br>' +
+            'Predicted Demand: <span style="color:#a78bfa;font-weight:700">$' + best.demand + 'k</span>';
+          salesTooltip.style.left = Math.min(rect.width - 165, Math.max(8, best.x - 55)) + 'px';
+          salesTooltip.style.top = Math.max(6, Math.min(best.ys, best.yd) - 60) + 'px';
+          salesTooltip.style.opacity = '1';
+        } else {
+          drawSalesTrendChart(-1);
+          salesTooltip.style.opacity = '0';
+        }
+      }
+
+      salesCanvas.addEventListener('pointermove', function (e) { handleSalesPointer(e.clientX); });
+      salesCanvas.addEventListener('pointerdown', function (e) { handleSalesPointer(e.clientX); });
+      salesCanvas.addEventListener('pointerleave', function () {
+        drawSalesTrendChart(-1);
+        salesTooltip.style.opacity = '0';
+      });
+
+      function handleStaffPointer(clientX, clientY) {
+        var rect = staffCanvas.getBoundingClientRect();
+        var mx = clientX - rect.left;
+        var my = clientY - rect.top;
+        var hit = null;
+        for (var i = 0; i < staffBarsCache.length; i++) {
+          var b = staffBarsCache[i];
+          if (mx >= b.x - 8 && mx <= b.x + b.w + 8 && my >= b.y - 14 && my <= b.y + b.h + 12) {
+            hit = b;
+            break;
+          }
+        }
+        if (hit) {
+          drawStaffBarChart(hit.idx);
+          staffTooltip.innerHTML =
+            '<strong>' + esc(hit.day) + ' Shifts (DEMO DATA)</strong><br>' +
+            'Core Staff: <span style="color:#38bdf8;font-weight:700">' + hit.core + '</span><br>' +
+            'Flex Student Support: <span style="color:#a78bfa;font-weight:700">' + hit.flex + '</span>';
+          staffTooltip.style.left = Math.min(rect.width - 170, Math.max(8, hit.x - 30)) + 'px';
+          staffTooltip.style.top = Math.max(6, hit.y - 56) + 'px';
+          staffTooltip.style.opacity = '1';
+        } else {
+          drawStaffBarChart(-1);
+          staffTooltip.style.opacity = '0';
+        }
+      }
+
+      staffCanvas.addEventListener('pointermove', function (e) { handleStaffPointer(e.clientX, e.clientY); });
+      staffCanvas.addEventListener('pointerdown', function (e) { handleStaffPointer(e.clientX, e.clientY); });
+      staffCanvas.addEventListener('pointerleave', function () {
+        drawStaffBarChart(-1);
+        staffTooltip.style.opacity = '0';
+      });
+
+      document.querySelectorAll('[data-profile]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-profile]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          currentProfile = btn.getAttribute('data-profile');
+          restockSimulated = false;
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll('[data-range]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-range]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          currentRange = btn.getAttribute('data-range');
+          renderDashboard();
+        });
+      });
+
+      document.getElementById('dash-refresh-btn').addEventListener('click', function () {
+        jitterFactor = +(0.93 + Math.random() * 0.16).toFixed(3);
+        renderDashboard();
+        showToast('Refreshed simulated DEMO DATA metrics & charts');
+      });
+
+      document.getElementById('dash-reset-btn').addEventListener('click', function () {
+        currentProfile = 'cafe';
+        currentRange = '30D';
+        jitterFactor = 1;
+        restockSimulated = false;
+        invFilter = 'all';
+        invFilterSelect.value = 'all';
+        surgeSlider.value = '15';
+        document.querySelectorAll('[data-profile]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-profile') === 'cafe');
+        });
+        document.querySelectorAll('[data-range]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-range') === '30D');
+        });
+        renderDashboard();
+        showToast('Reset dashboard to default DEMO DATA baseline');
+      });
+
+      invFilterSelect.addEventListener('change', function (e) {
+        invFilter = e.target.value;
+        renderInventoryAndWorkforce();
+      });
+
+      applyRestockBtn.addEventListener('click', function () {
+        restockSimulated = !restockSimulated;
+        renderDashboard();
+        showToast(restockSimulated ? 'Simulated inventory restock plan applied (Demo)' : 'Restored initial demo stock status');
+      });
+
+      surgeSlider.addEventListener('input', function () {
+        updateWorkforceInsights();
+        drawStaffBarChart(-1);
+      });
+
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(function () {
+          drawSalesTrendChart(-1);
+          drawStaffBarChart(-1);
+        });
+        ro.observe(salesCanvas.parentElement);
+        ro.observe(staffCanvas.parentElement);
+      } else {
+        window.addEventListener('resize', function () {
+          drawSalesTrendChart(-1);
+          drawStaffBarChart(-1);
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         SECTION 6 — Student Opportunities Search & Filters
+         ------------------------------------------------------------------ */
+      var opportunities = [
+        {
+          id: 'role-cafe',
+          title: 'Cafe Assistant',
+          category: 'Hospitality & Events',
+          mode: 'On-site',
+          schedule: '12–16 hrs/wk • Weekend Peak Shifts',
+          pay: '$17–$19 / hr (Sample)',
+          tags: ['Customer Service', 'POS Support', 'Peak Shift Coverage'],
+          description: 'Support busy weekend coffee and counter rushes flagged by VYNTRO AI peak-traffic forecasts.'
+        },
+        {
+          id: 'role-social',
+          title: 'Social Media Assistant',
+          category: 'Marketing & Creative',
+          mode: 'Remote',
+          schedule: '10 hrs/wk • Flexible Hours',
+          pay: '$18–$22 / hr (Sample)',
+          tags: ['Content Calendar', 'Short-Form Video', 'Analytics'],
+          description: 'Schedule product posts, monitor local engagement trends, and assist small retail teams with seasonal campaigns.'
+        },
+        {
+          id: 'role-event',
+          title: 'Event Coordinator',
+          category: 'Hospitality & Events',
+          mode: 'On-site',
+          schedule: 'Project / Weekend Shifts',
+          pay: '$20–$24 / hr (Sample)',
+          tags: ['Guest Check-In', 'Logistics', 'Vendor Setup'],
+          description: 'Coordinate on-site check-in, supplier timing, and floor flow during high-booking weekend events.'
+        },
+        {
+          id: 'role-design',
+          title: 'Graphic Design Assistant',
+          category: 'Marketing & Creative',
+          mode: 'Hybrid',
+          schedule: '8–12 hrs/wk • Async Friendly',
+          pay: '$19–$23 / hr (Sample)',
+          tags: ['Canva / Figma', 'Brand Assets', 'Promo Flyers'],
+          description: 'Design promotional visuals, menu updates, and digital product graphics aligned with demand campaigns.'
+        },
+        {
+          id: 'role-data',
+          title: 'Data Entry Assistant',
+          category: 'Operations & Admin',
+          mode: 'Remote',
+          schedule: '10–15 hrs/wk • Flexible',
+          pay: '$16–$20 / hr (Sample)',
+          tags: ['Spreadsheets', 'Inventory Logs', 'Catalog Cleanup'],
+          description: 'Help small businesses organize historical sales sheets and SKU stock counts for cleaner operational insights.'
+        }
+      ];
+
+      var oppSearch = '';
+      var oppCategory = 'All';
+      var oppMode = 'All';
+      var oppSavedOnly = false;
+      var savedRoles = new Set(safeStorage.get('vyntro_saved_roles', []));
+
+      var oppGrid = document.getElementById('opp-grid');
+      var oppSearchInput = document.getElementById('opp-search');
+      var oppClearBtn = document.getElementById('opp-clear-btn');
+      var oppModeFilter = document.getElementById('opp-mode-filter');
+      var oppSavedToggle = document.getElementById('opp-saved-toggle');
+      var oppSavedCount = document.getElementById('opp-saved-count');
+      var oppCountLabel = document.getElementById('opp-count-label');
+
+      function renderOpportunities() {
+        oppSavedCount.textContent = String(savedRoles.size);
+        var q = oppSearch.trim().toLowerCase();
+
+        var matches = opportunities.filter(function (o) {
+          if (oppCategory !== 'All' && o.category !== oppCategory) return false;
+          if (oppMode !== 'All' && o.mode !== oppMode) return false;
+          if (oppSavedOnly && !savedRoles.has(o.id)) return false;
+          if (!q) return true;
+          var hay = [o.title, o.category, o.mode, o.schedule, o.description, o.tags.join(' ')].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        oppCountLabel.textContent = 'Showing ' + matches.length + ' of ' + opportunities.length + ' sample roles';
+
+        if (!matches.length) {
+          oppGrid.innerHTML =
+            '<div class="empty-box">' +
+              '<h3 style="margin-bottom:8px;">No opportunities match your filter</h3>' +
+              '<p style="color:var(--text-muted); margin-bottom:16px;">Try clearing your search or selecting All Categories.</p>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="reset-opps-btn">Reset Filters</button>' +
+            '</div>';
+          document.getElementById('reset-opps-btn').addEventListener('click', resetOpportunityFilters);
+          return;
+        }
+
+        var cardsHtml = matches.map(function (o) {
+          var isSaved = savedRoles.has(o.id);
+          return (
+            '<article class="opp-card">' +
+              '<div>' +
+                '<div class="opp-head">' +
+                  '<span class="opp-cat">' + esc(o.category) + '</span>' +
+                  '<button type="button" class="save-btn ' + (isSaved ? 'saved' : '') + '" data-save-role="' + o.id + '" aria-label="Save role">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (isSaved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2">' +
+                      '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>' +
+                    '</svg>' +
+                  '</button>' +
+                '</div>' +
+                '<h3 class="opp-title">' + esc(o.title) + '</h3>' +
+                '<div class="opp-meta-line">' + esc(o.mode) + ' • ' + esc(o.schedule) + '</div>' +
+                '<p class="opp-desc">' + esc(o.description) + '</p>' +
+                '<div class="opp-tags">' +
+                  o.tags.map(function (t) { return '<span class="opp-tag">' + esc(t) + '</span>'; }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="opp-foot">' +
+                  '<span><strong>Est. Pay:</strong> ' + esc(o.pay) + '</span>' +
+                  '<span>Sample Listing</span>' +
+                '</div>' +
+                '<div class="opp-actions">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-role-details="' + o.id + '">View Role</button>' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-role-apply="' + o.id + '">Express Interest</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        });
+
+        // Symmetrical bridge card reinforcing business-first workforce intelligence
+        if (matches.length === 5) {
+          cardsHtml.push(
+            '<article class="opp-card bridge-card">' +
+              '<div>' +
+                '<div class="opp-head">' +
+                  '<span class="opp-cat blue">For Businesses</span>' +
+                '</div>' +
+                '<h3 class="opp-title">Forecast Peak Staffing Needs First</h3>' +
+                '<div class="opp-meta-line">Connected to Workforce Planning</div>' +
+                '<p class="opp-desc">Small businesses use the VYNTRO AI Business Dashboard to identify exact peak windows before matching with flexible student talent.</p>' +
+              '</div>' +
+              '<div>' +
+                '<div class="opp-actions">' +
+                  '<a href="#dashboard" class="btn btn-secondary btn-sm">Open Workforce Planner</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        oppGrid.innerHTML = cardsHtml.join('');
+
+        oppGrid.querySelectorAll('[data-save-role]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-save-role');
+            if (savedRoles.has(id)) {
+              savedRoles.delete(id);
+              showToast('Removed role from saved list');
+            } else {
+              savedRoles.add(id);
+              showToast('Role saved');
+            }
+            safeStorage.set('vyntro_saved_roles', Array.from(savedRoles));
+            renderOpportunities();
+          });
+        });
+
+        oppGrid.querySelectorAll('[data-role-details]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-role-details');
+            var role = opportunities.find(function (r) { return r.id === id; });
+            if (role) openRoleModal(role, false);
+          });
+        });
+
+        oppGrid.querySelectorAll('[data-role-apply]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-role-apply');
+            var role = opportunities.find(function (r) { return r.id === id; });
+            if (role) openRoleModal(role, true);
+          });
+        });
+      }
+
+      function resetOpportunityFilters() {
+        oppSearch = '';
+        oppCategory = 'All';
+        oppMode = 'All';
+        oppSavedOnly = false;
+        oppSearchInput.value = '';
+        oppModeFilter.value = 'All';
+        oppClearBtn.classList.remove('visible');
+        oppSavedToggle.classList.remove('btn-primary');
+        oppSavedToggle.classList.add('btn-outline');
+        document.querySelectorAll('#opp-category-group .filter-pill').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-cat') === 'All');
+        });
+        renderOpportunities();
+      }
+
+      oppSearchInput.addEventListener('input', function (e) {
+        oppSearch = e.target.value;
+        oppClearBtn.classList.toggle('visible', oppSearch.length > 0);
+        renderOpportunities();
+      });
+
+      oppClearBtn.addEventListener('click', function () {
+        oppSearch = '';
+        oppSearchInput.value = '';
+        oppClearBtn.classList.remove('visible');
+        oppSearchInput.focus();
+        renderOpportunities();
+      });
+
+      oppModeFilter.addEventListener('change', function (e) {
+        oppMode = e.target.value;
+        renderOpportunities();
+      });
+
+      document.querySelectorAll('#opp-category-group .filter-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('#opp-category-group .filter-pill').forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          oppCategory = pill.getAttribute('data-cat');
+          renderOpportunities();
+        });
+      });
+
+      oppSavedToggle.addEventListener('click', function () {
+        oppSavedOnly = !oppSavedOnly;
+        oppSavedToggle.classList.toggle('btn-primary', oppSavedOnly);
+        oppSavedToggle.classList.toggle('btn-outline', !oppSavedOnly);
+        renderOpportunities();
+      });
+
+      // Footer category shortcuts
+      document.querySelectorAll('[data-footer-cat]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var targetCat = link.getAttribute('data-footer-cat');
+          oppCategory = targetCat;
+          oppSavedOnly = false;
+          oppMode = 'All';
+          oppModeFilter.value = 'All';
+          oppSavedToggle.classList.remove('btn-primary');
+          oppSavedToggle.classList.add('btn-outline');
+          document.querySelectorAll('#opp-category-group .filter-pill').forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-cat') === targetCat);
+          });
+          renderOpportunities();
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         Modal System (Role Details & Student Interest Form)
+         ------------------------------------------------------------------ */
+      var modalBackdrop = document.getElementById('app-modal');
+      var modalTitle = document.getElementById('modal-title');
+      var modalBody = document.getElementById('modal-body');
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+      });
+
+      function openRoleModal(role, isApply) {
+        if (!isApply) {
+          modalTitle.textContent = role.title;
+          modalBody.innerHTML =
+            '<div style="margin-bottom:12px;">' +
+              '<span class="opp-cat">' + esc(role.category) + '</span>' +
+              '<span style="margin-left:8px; font-size:0.84rem; color:var(--blue-bright); font-weight:600;">' + esc(role.mode) + ' • ' + esc(role.schedule) + '</span>' +
+            '</div>' +
+            '<p style="color:var(--text-secondary); font-size:0.93rem; margin-bottom:16px;">' + esc(role.description) + '</p>' +
+            '<div style="background:rgba(6,12,30,0.78); border:1px solid var(--border-subtle); border-radius:12px; padding:14px; margin-bottom:16px; font-size:0.86rem;">' +
+              '<div><strong>Estimated Pay (Sample):</strong> ' + esc(role.pay) + '</div>' +
+              '<div style="margin-top:4px;"><strong>Key Skills:</strong> ' + esc(role.tags.join(', ')) + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary" style="width:100%;" id="modal-to-apply-btn">Express Interest</button>';
+          modalBackdrop.classList.add('open');
+          document.getElementById('modal-to-apply-btn').addEventListener('click', function () {
+            openRoleModal(role, true);
+          });
+          return;
+        }
+
+        modalTitle.textContent = 'Express Interest — ' + role.title;
+        modalBody.innerHTML =
+          '<p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">' +
+            esc(role.category) + ' • ' + esc(role.mode) + ' • ' + esc(role.schedule) +
+          '</p>' +
+          '<form id="role-interest-form">' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="ri-name">Your Name</label>' +
+              '<input id="ri-name" type="text" class="input-control" placeholder="Enter your full name" required />' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="ri-email">Student Email</label>' +
+              '<input id="ri-email" type="email" class="input-control" placeholder="Enter your email" required />' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="ri-avail">Weekly Availability</label>' +
+              '<input id="ri-avail" type="text" class="input-control" placeholder="e.g. Weekends + Tue/Thu afternoons" required />' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary" style="width:100%;">Submit Interest (Demo)</button>' +
+          '</form>';
+        modalBackdrop.classList.add('open');
+
+        document.getElementById('role-interest-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('ri-name').value.trim();
+          closeModal();
+          showToast('Sample interest recorded for ' + role.title + (name ? ' (' + name + ')' : ''));
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         SECTION 8 — Contact Form (Front-End Only / No Invented Contact Info)
+         ------------------------------------------------------------------ */
+      var contactForm = document.getElementById('contact-form');
+      var contactStatus = document.getElementById('contact-status');
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('c-name').value.trim();
+        var email = document.getElementById('c-email').value.trim();
+        var role = document.getElementById('c-role').value;
+        var topic = document.getElementById('c-topic').value;
+        var msg = document.getElementById('c-message').value.trim();
+
+        var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!name || !emailValid || msg.length < 10) {
+          contactStatus.className = 'form-status error';
+          contactStatus.textContent = 'Please enter your name, a valid email address, and a message of at least 10 characters.';
+          return;
+        }
+
+        contactStatus.className = 'form-status success';
+        contactStatus.textContent = 'Thank you, ' + name + '. Your inquiry ("' + topic + '" as ' + role + ') has been captured in this local front-end demo.';
+        contactForm.reset();
+        showToast('Inquiry submitted (Front-end Demo)');
+      });
+
+      /* ------------------------------------------------------------------
+         Botpress Chatbot Placeholder Logic
+         ------------------------------------------------------------------ */
+      var bpWindow = document.getElementById('bp-window');
+      var bpLauncher = document.getElementById('bp-launcher');
+      var bpClose = document.getElementById('bp-close');
+      var bpMessages = document.getElementById('bp-messages');
+      var bpForm = document.getElementById('bp-form');
+      var bpInput = document.getElementById('bp-input');
+
+      function setChatOpen(open) {
+        bpWindow.classList.toggle('open', open);
+        bpLauncher.setAttribute('aria-expanded', String(open));
+        if (open) bpInput.focus();
+      }
+
+      bpLauncher.addEventListener('click', function () {
+        setChatOpen(!bpWindow.classList.contains('open'));
+      });
+      bpClose.addEventListener('click', function () {
+        setChatOpen(false);
+      });
+
+      function pushChatMsg(text, who) {
+        var div = document.createElement('div');
+        div.className = 'bp-msg ' + who;
+        div.textContent = text;
+        bpMessages.appendChild(div);
+        bpMessages.scrollTop = bpMessages.scrollHeight;
+      }
+
+      function botReplyFor(text) {
+        var q = text.toLowerCase();
+        if (q.indexOf('demand') !== -1 || q.indexOf('forecast') !== -1 || q.indexOf('inventory') !== -1 || q.indexOf('workforce') !== -1) {
+          return 'VYNTRO AI helps small businesses forecast upcoming demand, balance inventory levels to reduce waste, and estimate daily staff needs—especially around busy periods.';
+        }
+        if (q.indexOf('demo') !== -1 || q.indexOf('real') !== -1 || q.indexOf('data') !== -1) {
+          return 'All charts, KPIs, inventory tables, and staffing figures in the Business Dashboard use clearly labeled DEMO DATA so you can explore the interface safely offline.';
+        }
+        if (q.indexOf('student') !== -1 || q.indexOf('role') !== -1 || q.indexOf('opportun') !== -1 || q.indexOf('cafe') !== -1) {
+          return 'As a supporting talent feature, VYNTRO AI connects businesses with students for flexible roles like Cafe Assistant, Social Media Assistant, Event Coordinator, Graphic Design Assistant, and Data Entry Assistant.';
+        }
+        return 'Thanks for trying the VYNTRO AI Botpress placeholder! Ask about demand forecasting, DEMO DATA analytics, or flexible student roles—or connect your live Botpress script inside #bp-placeholder.';
+      }
+
+      function submitChatPrompt(raw) {
+        var text = raw.trim();
+        if (!text) return;
+        pushChatMsg(text, 'user');
+        bpInput.value = '';
+        setTimeout(function () {
+          pushChatMsg(botReplyFor(text), 'bot');
+        }, 260);
+      }
+
+      bpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitChatPrompt(bpInput.value);
+      });
+
+      document.querySelectorAll('.bp-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          submitChatPrompt(chip.getAttribute('data-q'));
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         Initial Render
+         ------------------------------------------------------------------ */
+      renderDashboard();
+      renderOpportunities();
+    })();
+  </script>
+</body>
+</html>
